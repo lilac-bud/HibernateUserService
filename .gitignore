@@ -89,3 +89,4 @@ nb-configuration.xml
 ##############################
 *.log
 /nbproject/
+/src/main/resources/
