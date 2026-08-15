@@ -63,12 +63,12 @@ public class Menu<T> {
     }
     
     public static interface RequesterBuilder<T> {
+        public RequesterBuilder<T> withTitle(String title);
+        public RequesterBuilder<T> withPrompt(String prompt);
         public OptionBuilder<T> withRequester(InputRequester requester);
     }
     
-    public static interface OptionBuilder<T> {
-        public OptionBuilder<T> withTitle(String title);
-        public OptionBuilder<T> withPrompt(String prompt);
+    public static interface OptionBuilder<T> {  
         public StepBuilder<T> withOption(MenuOption<T> option);
     }
     
@@ -85,23 +85,23 @@ public class Menu<T> {
         }
         
         @Override
-        public OptionBuilder<T> withRequester(InputRequester requester) {
-            this.requester = requireNonNull(requester, "Input requester must not be null");
-            return this;
-        }
-        
-        @Override
-        public OptionBuilder<T> withTitle(String title) {
+        public RequesterBuilder<T> withTitle(String title) {
             this.title = title;
             return this;
         }
-        
+
         @Override
-        public OptionBuilder<T> withPrompt(String prompt) {
+        public RequesterBuilder<T> withPrompt(String prompt) {
             this.prompt = prompt;
             return this;
         }
         
+        @Override
+        public OptionBuilder<T> withRequester(InputRequester requester) {
+            this.requester = requireNonNull(requester, "Input requester must not be null");
+            return this;
+        }
+    
         @Override
         public StepBuilder<T> withOption(MenuOption<T> option) {
             options.add(requireNonNull(option, "Option must not be null"));
