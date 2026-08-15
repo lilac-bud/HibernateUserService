@@ -7,7 +7,7 @@ import org.hibernate.Session;
 
 public class UserDAOImpl implements UserDAO {
     @Override
-    public User findById(int id) {
+    public User findById(long id) {
         try (Session session = HibernateSessionUtil.getSessionFactory().openSession()) {
             return session.find(User.class, id);
         }
