@@ -1,33 +1,39 @@
 package io.github.lilacbud.userservice.dao;
 
 import io.github.lilacbud.userservice.model.User;
-import io.github.lilacbud.userservice.utils.HibernateSessionUtil;
 import java.util.List;
+import static java.util.Objects.requireNonNull;
+import org.hibernate.SessionFactory;
 
 public class UserDAOImpl implements UserDAO {
+    private final SessionFactory sessionFactory;
+    
+    public UserDAOImpl(SessionFactory sessionFactory) {
+        this.sessionFactory = requireNonNull(sessionFactory, "Session factory must not be null");
+    }
+    
     @Override
     public User findById(long id) {
-        return HibernateSessionUtil.getSessionFactory().fromTransaction(session -> session.find(User.class, id));
+        return sessionFactory.fromTransaction(session -> session.find(User.class, id));
     }
 
     @Override
     public void save(User user) {
-        HibernateSessionUtil.getSessionFactory().inTransaction(session -> session.persist(user));
+        sessionFactory.inTransaction(session -> session.persist(user));
     }
 
     @Override
     public void update(User user) {
-        HibernateSessionUtil.getSessionFactory().inTransaction(session -> session.merge(user));
+        sessionFactory.inTransaction(session -> session.merge(user));
     }
 
     @Override
     public void delete(User user) {
-        HibernateSessionUtil.getSessionFactory().inTransaction(session -> session.remove(user));
+        sessionFactory.inTransaction(session -> session.remove(user));
     }
 
     @Override
     public List<User> findAll() {
-        return HibernateSessionUtil.getSessionFactory().fromTransaction(session -> 
-                session.createQuery("from User", User.class).getResultList());
+        return sessionFactory.fromTransaction(session -> session.createQuery("from User", User.class).getResultList());
     }
 }

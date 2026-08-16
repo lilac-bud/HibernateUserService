@@ -4,16 +4,32 @@ import io.github.lilacbud.userservice.console.Console;
 import io.github.lilacbud.userservice.console.InputRequester;
 import io.github.lilacbud.userservice.dao.UserDAOImpl;
 import io.github.lilacbud.userservice.mappers.UserMapper;
+import io.github.lilacbud.userservice.model.User;
 import io.github.lilacbud.userservice.service.UserService;
 import io.github.lilacbud.userservice.service.UserServiceImpl;
 import io.github.lilacbud.userservice.validators.UserValidator;
 import java.util.Scanner;
+import org.hibernate.SessionFactory;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.cfg.Configuration;
 
 public class Main {
     public static void main(String[] args) {
-        UserService serivice = new UserServiceImpl(new UserDAOImpl(), new UserMapper(), new UserValidator());
+        SessionFactory sessionFactory;
+        
+        Configuration configuration = new Configuration().configure();
+        configuration.addAnnotatedClass(User.class);
+        StandardServiceRegistryBuilder builder = new StandardServiceRegistryBuilder()
+                .applySettings(configuration.getProperties());
+        sessionFactory = configuration.buildSessionFactory(builder.build());
+        
+        UserService serivice = new UserServiceImpl(new UserDAOImpl(sessionFactory), 
+                new UserMapper(), new UserValidator());
         InputRequester requester = new InputRequester(new Scanner(System.in));
         Console console = new Console(serivice, requester);
+        
         console.run();
+        
+        sessionFactory.close();
     }
 }
