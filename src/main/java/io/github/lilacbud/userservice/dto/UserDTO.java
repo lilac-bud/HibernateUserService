@@ -36,5 +36,10 @@ public class UserDTO {
 
     public void setAge(int age) {
         this.age = age;
-    } 
+    }
+    
+    @Override
+    public String toString() {
+        return String.format("User ID: %d Name: %s Email: %s Age: %d", id, name, email, age);
+    }
 }
