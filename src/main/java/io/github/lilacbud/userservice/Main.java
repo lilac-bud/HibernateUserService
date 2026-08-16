@@ -22,14 +22,18 @@ public class Main {
         StandardServiceRegistryBuilder builder = new StandardServiceRegistryBuilder()
                 .applySettings(configuration.getProperties());
         sessionFactory = configuration.buildSessionFactory(builder.build());
+        System.out.println("Session factory successfully created");
         
         UserService serivice = new UserServiceImpl(new UserDAOImpl(sessionFactory), 
                 new UserMapper(), new UserValidator());
         InputRequester requester = new InputRequester(new Scanner(System.in));
         Console console = new Console(serivice, requester);
+        System.out.println("Console successfully created");
         
         console.run();
+        System.out.println("Console successfully stopped running");
         
-        sessionFactory.close();
+        sessionFactory.close(); 
+        System.out.println("Session factory successfully closed");
     }
 }
