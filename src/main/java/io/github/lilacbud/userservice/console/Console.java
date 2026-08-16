@@ -29,9 +29,9 @@ public class Console {
             try {
                 mainMenu.chooseOptionAndExecute(service);
             } catch (HibernateException e) {
-                System.err.println("Something went wrong in relation to database: " + e.getMessage());
+                System.out.println("Something went wrong in relation to database: " + e.getMessage());
             } catch (RuntimeException e) {
-                System.err.println("Something went wrong: " + e.getMessage());
+                System.out.println("Something went wrong: " + e.getMessage());
             }
         }
     }
@@ -52,7 +52,7 @@ public class Console {
     
     private Menu.MenuOption<UserService> newFindUserOption() {
         return new Menu.MenuOption<>("Find user", client -> client.findUserById(askUserId())
-                    .ifPresentOrElse(System.out::println, () -> System.err.println("Failed to find user")));
+                    .ifPresentOrElse(System.out::println, () -> System.out.println("Failed to find user")));
     }
     
     private Menu.MenuOption<UserService> newFindAllUsersOption() {
@@ -75,11 +75,11 @@ public class Console {
             try {
                 Set<String> violations = client.saveUser(dto);
                 if (!violations.isEmpty()) {
-                    System.err.println("Failed to save user:");
-                    violations.forEach(System.err::println);
+                    System.out.println("Failed to save user:");
+                    violations.forEach(System.out::println);
                 }
             } catch (EntityExistsException | IllegalArgumentException e) {
-                System.err.println("Failed to save user: " + e.getMessage());
+                System.out.println("Failed to save user: " + e.getMessage());
             }
         });
     }
@@ -95,13 +95,13 @@ public class Console {
                 try {
                     Set<String> violations = client.updateUser(dto);
                     if (!violations.isEmpty()) {
-                        System.err.println("Failed to update user:");
-                        violations.forEach(System.err::println);
+                        System.out.println("Failed to update user:");
+                        violations.forEach(System.out::println);
                     }
                 } catch (IllegalArgumentException e) {
-                    System.err.println("Failed to update user: " + e.getMessage());
+                    System.out.println("Failed to update user: " + e.getMessage());
                 }
-            }, () -> System.err.println("Failed to find user"));
+            }, () -> System.out.println("Failed to find user"));
         });
     }
     
@@ -111,9 +111,9 @@ public class Console {
                 try {
                     client.deleteUser(dto);
                 } catch (IllegalArgumentException e) {
-                    System.err.println("Failed to delete user: " + e.getMessage());
+                    System.out.println("Failed to delete user: " + e.getMessage());
                 }
-            }, () -> System.err.println("Failed to find user"));
+            }, () -> System.out.println("Failed to find user"));
         });
     }
     

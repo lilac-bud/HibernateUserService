@@ -43,11 +43,11 @@ public final class InputRequester {
     
     private Optional<String> validateInput(String input) {
         if (input == null) {
-            System.err.println("Input must not be null");
+            System.out.println("Input must not be null");
             return Optional.empty();
         }
         if (input.isBlank()) {
-            System.err.println("Input must not be empty");
+            System.out.println("Input must not be empty");
             return Optional.empty();
         }
         return Optional.of(input.trim());
@@ -59,7 +59,7 @@ public final class InputRequester {
             try {
                 return Optional.of(Integer.valueOf(validatedInput.get()));
             } catch (NumberFormatException e) {
-                System.err.println("Input must be a whole number");
+                System.out.println("Input must be a whole number");
             }
         }
         return Optional.empty();
@@ -68,7 +68,7 @@ public final class InputRequester {
     private Optional<Integer> validateUnsignedIntegerInput(String input) {
         Optional<Integer> validatedInteger = validateIntegerInput(input);
         if (validatedInteger.isPresent() && validatedInteger.get() < 0) {
-            System.err.println("Input must not be negative");
+            System.out.println("Input must not be negative");
             validatedInteger = Optional.empty();
         }
         return validatedInteger;

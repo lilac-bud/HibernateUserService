@@ -35,7 +35,7 @@ public class Menu<T> {
             try {
                 return options.get(option - 1);
             } catch (IndexOutOfBoundsException e) {
-                System.err.println("No such option");
+                System.out.println("No such option");
             }
         }
     }
