@@ -33,6 +33,7 @@ public class UserServiceImpl implements UserService {
         Set<String> violations = validator.validate(user);
         if (violations.isEmpty()) {
             dao.save(user);
+            System.out.println("Saving was successfully called for " + dto);
         }
         return violations;
     }
@@ -43,6 +44,7 @@ public class UserServiceImpl implements UserService {
         Set<String> violations = validator.validate(user);
         if (violations.isEmpty()) {
             dao.update(user);
+            System.out.println("Updating was successfully called for " + dto);
         }
         return violations;
     }
@@ -50,6 +52,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void deleteUser(UserDTO dto) {
         dao.delete(mapper.mapToUserEntity(dto));
+        System.out.println("Deleting was successfully called");
     }
 
     @Override

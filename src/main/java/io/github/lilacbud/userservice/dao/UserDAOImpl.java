@@ -14,26 +14,34 @@ public class UserDAOImpl implements UserDAO {
     
     @Override
     public User findById(long id) {
-        return sessionFactory.fromTransaction(session -> session.find(User.class, id));
+        User user = sessionFactory.fromTransaction(session -> session.find(User.class, id));
+        System.out.println("No errors occured while finding user");
+        return user;
     }
 
     @Override
     public void save(User user) {
         sessionFactory.inTransaction(session -> session.persist(user));
+        System.out.println("No errors occured while saving user");
     }
 
     @Override
     public void update(User user) {
         sessionFactory.inTransaction(session -> session.merge(user));
+        System.out.println("No errors occured while updating user");
     }
 
     @Override
     public void delete(User user) {
         sessionFactory.inTransaction(session -> session.remove(user));
+        System.out.println("No errors occured while deleting user");
     }
 
     @Override
     public List<User> findAll() {
-        return sessionFactory.fromTransaction(session -> session.createQuery("from User", User.class).getResultList());
+        List<User> list = sessionFactory.fromTransaction(session 
+                -> session.createQuery("from User", User.class).getResultList());
+        System.out.println("No errors occured while finding all users");
+        return list;
     }
 }
