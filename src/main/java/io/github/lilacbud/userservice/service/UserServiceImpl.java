@@ -27,19 +27,23 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void saveUser(UserDTO dto) {
+    public Set<String> saveUser(UserDTO dto) {
         User user = mapper.mapToUserEntity(dto);
-        if (validateUser(user)) {
+        Set<String> violations = validator.validate(user);
+        if (violations.isEmpty()) {
             dao.save(user);
         }
+        return violations;
     }
 
     @Override
-    public void updateUser(UserDTO dto) {
+    public Set<String> updateUser(UserDTO dto) {
         User user = mapper.mapToUserEntity(dto);
-        if (validateUser(user)) {
+        Set<String> violations = validator.validate(user);
+        if (violations.isEmpty()) {
             dao.update(user);
         }
+        return violations;
     }
 
     @Override
@@ -55,14 +59,5 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<UserDTO> findAllUsers() {
         return dao.findAll().stream().map(mapper::mapToUserDTO).collect(Collectors.toList());
-    }
-    
-    boolean validateUser(User user) {
-        Set<String> violations = validator.validate(user);
-        if (violations.isEmpty()) {
-            return true;
-        }
-        violations.forEach(System.err::println);
-        return false;
     }
 }
