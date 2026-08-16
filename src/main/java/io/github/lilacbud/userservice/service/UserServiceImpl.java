@@ -52,11 +52,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public void deleteUserById(long id) {
-        dao.delete(dao.findById(id));
-    }
-
-    @Override
     public List<UserDTO> findAllUsers() {
         return dao.findAll().stream().map(mapper::mapToUserDTO).collect(Collectors.toList());
     }

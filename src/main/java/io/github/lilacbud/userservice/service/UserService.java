@@ -9,6 +9,5 @@ public interface UserService {
     Set<String> saveUser(UserDTO dto);
     Set<String> updateUser(UserDTO dto);
     void deleteUser(UserDTO dto);
-    void deleteUserById(long id);
     List<UserDTO> findAllUsers();
 }
