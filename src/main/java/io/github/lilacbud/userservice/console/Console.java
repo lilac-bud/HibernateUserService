@@ -75,7 +75,6 @@ public class Console {
     
     private Menu<UserDTO> newUpdateMenu() {
         return Menu.StepBuilder.<UserDTO>newBuilder()
-                .withTitle("Update user:")
                 .withPrompt("Choose option: ")
                 .withRequester(requester)
                 .withOption(new Menu.MenuOption<>("Change name", client -> client.setName(askUserName())))
