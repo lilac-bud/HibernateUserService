@@ -7,6 +7,7 @@ import io.github.lilacbud.userservice.model.User;
 import io.github.lilacbud.userservice.validators.UserValidator;
 import java.util.List;
 import static java.util.Objects.requireNonNull;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -22,8 +23,8 @@ public class UserServiceImpl implements UserService {
     }
     
     @Override
-    public UserDTO findUserById(long id) {
-        return mapper.mapToUserDTO(dao.findById(id));
+    public Optional<UserDTO> findUserById(long id) {
+        return Optional.ofNullable(mapper.mapToUserDTO(dao.findById(id)));
     }
 
     @Override

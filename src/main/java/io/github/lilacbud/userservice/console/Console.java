@@ -51,12 +51,8 @@ public class Console {
     }
     
     private Menu.MenuOption<UserService> newFindUserOption() {
-        return new Menu.MenuOption<>("Find user", client -> {
-            UserDTO dto = client.findUserById(askUserId());
-            if (checkFoundUser(dto)) {
-                System.out.println(dto);
-            }
-        });
+        return new Menu.MenuOption<>("Find user", client -> client.findUserById(askUserId())
+                    .ifPresentOrElse(System.out::println, () -> System.err.println("Failed to find user")));
     }
     
     private Menu.MenuOption<UserService> newFindAllUsersOption() {
@@ -90,38 +86,34 @@ public class Console {
     
     private Menu.MenuOption<UserService> newUpdateUserOption() {
         return new Menu.MenuOption<>("Update user", client -> {
-            UserDTO dto = client.findUserById(askUserId());
-            if (!checkFoundUser(dto)) {
-                return;
-            }
-            System.out.println(dto);
-            updateMenuRunning = true;
-            while (updateMenuRunning) {
-                updateMenu.chooseOptionAndExecute(dto);
-            }
-            try {
-                Set<String> violations = client.updateUser(dto);
-                if (!violations.isEmpty()) {
-                    System.err.println("Failed to update user:");
-                    violations.forEach(System.err::println);
+            client.findUserById(askUserId()).ifPresentOrElse(dto -> {
+                System.out.println(dto);
+                updateMenuRunning = true;
+                while (updateMenuRunning) {
+                    updateMenu.chooseOptionAndExecute(dto);
                 }
-            } catch (IllegalArgumentException e) {
-                System.err.println("Failed to update user: " + e.getMessage());
-            }
+                try {
+                    Set<String> violations = client.updateUser(dto);
+                    if (!violations.isEmpty()) {
+                        System.err.println("Failed to update user:");
+                        violations.forEach(System.err::println);
+                    }
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Failed to update user: " + e.getMessage());
+                }
+            }, () -> System.err.println("Failed to find user"));
         });
     }
     
     private Menu.MenuOption<UserService> newDeleteUserOption() {
         return new Menu.MenuOption<>("Delete user", client -> {
-            UserDTO dto = client.findUserById(askUserId());
-            if (!checkFoundUser(dto)) {
-                return;
-            }
-            try {
-                client.deleteUser(dto);
-            } catch (IllegalArgumentException e) {
-                System.err.println("Failed to delete user: " + e.getMessage());
-            }
+            client.findUserById(askUserId()).ifPresentOrElse(dto -> {
+                try {
+                    client.deleteUser(dto);
+                } catch (IllegalArgumentException e) {
+                    System.err.println("Failed to delete user: " + e.getMessage());
+                }
+            }, () -> System.err.println("Failed to find user"));
         });
     }
     
@@ -134,14 +126,6 @@ public class Console {
                 .withOption(new Menu.MenuOption<>("Change age", client -> client.setAge(askUserAge())))
                 .withOption(new Menu.MenuOption<>("Update user", client -> updateMenuRunning = false))
                 .build();
-    }
-    
-    private boolean checkFoundUser(UserDTO dto) {
-        if (dto == null) {
-            System.err.println("Failed to find user");
-            return false;
-        }
-        return true;
     }
     
     private int askUserId() {
