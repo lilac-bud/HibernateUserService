@@ -52,7 +52,7 @@ public class Console {
     
     private Menu.MenuOption<UserService> newFindUserOption() {
         return new Menu.MenuOption<>("Find user", client -> client.findUserById(askUserId())
-                    .ifPresentOrElse(System.out::println, () -> System.out.println("Failed to find user")));
+                    .ifPresentOrElse(System.out::println, this::printUserNotFound));
     }
     
     private Menu.MenuOption<UserService> newFindAllUsersOption() {
@@ -87,11 +87,7 @@ public class Console {
     private Menu.MenuOption<UserService> newUpdateUserOption() {
         return new Menu.MenuOption<>("Update user", client -> {
             client.findUserById(askUserId()).ifPresentOrElse(dto -> {
-                System.out.println(dto);
-                updateMenuRunning = true;
-                while (updateMenuRunning) {
-                    updateMenu.chooseOptionAndExecute(dto);
-                }
+                runUpdateMenu(dto);
                 try {
                     Set<String> violations = client.updateUser(dto);
                     if (!violations.isEmpty()) {
@@ -101,7 +97,7 @@ public class Console {
                 } catch (IllegalArgumentException e) {
                     System.out.println("Failed to update user: " + e.getMessage());
                 }
-            }, () -> System.out.println("Failed to find user"));
+            }, this::printUserNotFound);
         });
     }
     
@@ -113,7 +109,7 @@ public class Console {
                 } catch (IllegalArgumentException e) {
                     System.out.println("Failed to delete user: " + e.getMessage());
                 }
-            }, () -> System.out.println("Failed to find user"));
+            }, this::printUserNotFound);
         });
     }
     
@@ -126,6 +122,18 @@ public class Console {
                 .withOption(new Menu.MenuOption<>("Change age", client -> client.setAge(askUserAge())))
                 .withOption(new Menu.MenuOption<>("Update user", client -> updateMenuRunning = false))
                 .build();
+    }
+    
+    private void runUpdateMenu(UserDTO dto) {
+        updateMenuRunning = true;
+        while (updateMenuRunning) {
+            System.out.println(dto);
+            updateMenu.chooseOptionAndExecute(dto);
+        }
+    }
+    
+    private void printUserNotFound() {
+        System.out.println("Failed to find user");
     }
     
     private int askUserId() {
