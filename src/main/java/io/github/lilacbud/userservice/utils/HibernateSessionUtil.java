@@ -22,7 +22,7 @@ public class HibernateSessionUtil {
                         .applySettings(configuration.getProperties());
                 sessionFactory = configuration.buildSessionFactory(builder.build());
             } catch (HibernateException e) {
-                System.err.println("Initial SessionFactory creation failed." + e);
+                throw new HibernateException("Initial SessionFactory creation failed", e);
             }
         }
         return sessionFactory;
