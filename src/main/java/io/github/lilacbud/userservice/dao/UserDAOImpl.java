@@ -3,14 +3,11 @@ package io.github.lilacbud.userservice.dao;
 import io.github.lilacbud.userservice.model.User;
 import io.github.lilacbud.userservice.utils.HibernateSessionUtil;
 import java.util.List;
-import org.hibernate.Session;
 
 public class UserDAOImpl implements UserDAO {
     @Override
     public User findById(long id) {
-        try (Session session = HibernateSessionUtil.getSessionFactory().openSession()) {
-            return session.find(User.class, id);
-        }
+        return HibernateSessionUtil.getSessionFactory().fromTransaction(session -> session.find(User.class, id));
     }
 
     @Override
@@ -30,8 +27,7 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public List<User> findAll() {
-        try (Session session = HibernateSessionUtil.getSessionFactory().openSession()) {
-            return session.createQuery("from User", User.class).getResultList();
-        }
+        return HibernateSessionUtil.getSessionFactory().fromTransaction(session -> 
+                session.createQuery("from User", User.class).getResultList());
     }
 }
