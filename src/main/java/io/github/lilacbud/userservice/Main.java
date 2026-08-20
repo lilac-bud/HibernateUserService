@@ -9,6 +9,7 @@ import io.github.lilacbud.userservice.service.UserService;
 import io.github.lilacbud.userservice.service.UserServiceImpl;
 import io.github.lilacbud.userservice.validators.UserValidator;
 import java.util.Scanner;
+import org.hibernate.HibernateException;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
@@ -16,18 +17,24 @@ import org.hibernate.cfg.Configuration;
 public class Main {
     public static void main(String[] args) {
         SessionFactory sessionFactory;
+        Console console;
         
-        Configuration configuration = new Configuration().configure();
-        configuration.addAnnotatedClass(User.class);
-        StandardServiceRegistryBuilder builder = new StandardServiceRegistryBuilder()
-                .applySettings(configuration.getProperties());
-        sessionFactory = configuration.buildSessionFactory(builder.build());
+        try {
+            Configuration configuration = new Configuration().configure();
+            configuration.addAnnotatedClass(User.class);
+            StandardServiceRegistryBuilder builder = new StandardServiceRegistryBuilder()
+                    .applySettings(configuration.getProperties());
+            sessionFactory = configuration.buildSessionFactory(builder.build());
+        } catch (HibernateException e) {
+            System.out.println("Failed to instantiate session factory: " + e.getMessage());
+            return;
+        }
         System.out.println("Session factory successfully created");
         
         UserService serivice = new UserServiceImpl(new UserDAOImpl(sessionFactory), 
                 new UserMapper(), new UserValidator());
         InputRequester requester = new InputRequester(new Scanner(System.in));
-        Console console = new Console(serivice, requester);
+        console = new Console(serivice, requester);
         System.out.println("Console successfully created");
         
         console.run();
