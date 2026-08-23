@@ -17,7 +17,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 @Testcontainers
 public class UserDAOImplIT {
     @Container
-    private final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:latest")
+    private final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:18")
             .withInitScript("dbinit.sql");
     private SessionFactory sessionFactory;
     private UserDAOImpl dao;
